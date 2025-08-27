@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Typing Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      text-align: center;
+      background-color: black;
+    }
+    .line-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px 0;
+    }
+    .line {
+      width: 200px;
+      height: 30px;
+      border: 2px solid black;
+      margin-right: 10px;
+      background-color: #B6F500;
+      color: black;
+      line-height: 30px;
+      font-size: 18px;
+    }
+
+     .words-display {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            height: 60px;
+            overflow: hidden;
+            line-height: 1.5;
+        }
+
+    .container {
+      text-align: center;
+      background: #8DBCC7;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    #wordInput {
+      width: 200px;
+      padding: 5px;
+    }
+    .buttons {
+      margin-top: 20px;
+    }
+    .result {
+      font-weight: bold;
+      color: darkblue;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Typing Test: Type the words in the correct list</h1>
+
+  <!-- Display three lines with checkboxes next to them -->
+  <div class="line-container">
+    <div id="line1" class="line"></div>
+    <input type="checkbox" id="checkbox1" disabled>
+  </div>
+  <div class="line-container">
+    <div id="line2" class="line"></div>
+    <input type="checkbox" id="checkbox2" disabled>
+  </div>
+  <div class="line-container">
+    <div id="line3" class="line"></div>
+    <input type="checkbox" id="checkbox3" disabled>
+  </div>
+
+  <!-- Input field and action buttons -->
+  <div class="buttons">
+    <input type="text" id="wordInput" placeholder="Enter the word...">
+    <button onclick="enterWord()">Enter</button>
+    <button onclick="clearInput()">Clear</button>
+    <button onclick="restoreGame()">Restore</button>
+    <button onclick="goBack()">Back</button> <!-- ✅ Back Button -->
+  </div>
+
+  <!-- Feedback for the player -->
+  <p id="feedback"></p>
+
+  <script>
+    // Load the words from session storage
+    const words = JSON.parse(sessionStorage.getItem("words"));
+    let currentWordIndex = 0;
+
+       // Display the words in the lines
+    for (let i = 0; i < words.length; i++) {
+      document.getElementById("line" + (i + 1)).textContent = words[i];
+    }
+
+    // Function to check the word entered by the player
+    function enterWord() {
+      const wordInput = document.getElementById("wordInput");
+      const word = wordInput.value.trim();
+
+      if (word === words[currentWordIndex]) {
+        document.getElementById("checkbox" + (currentWordIndex + 1)).checked = true;
+        document.getElementById("feedback").textContent = "Correct!";
+        currentWordIndex++;
+        wordInput.value = "";
+
+        if (currentWordIndex === words.length) {
+          document.getElementById("feedback").textContent = "You completed the game! GOOD JOB!";
+        }
+      } else {
+        document.getElementById("feedback").textContent = "Incorrect. Try again!";
+      }
+    }
+
+    // Function to clear the input field
+    function clearInput() {
+      document.getElementById("wordInput").value = "";
+    }
+
+    // Function to restore the game state
+    function restoreGame() {
+      currentWordIndex = 0;
+      document.getElementById("wordInput").value = "";
+      document.getElementById("feedback").textContent = "";
+
+      // Uncheck all checkboxes
+      for (let i = 1; i <= words.length; i++) {
+        document.getElementById("checkbox" + i).checked = false;
+      }
+    }
+
+    // ✅ Back button function (goes to previous page)
+    function goBack() {
+      window.history.back();
+    }
+  </script>
+</div>
+</body>
+</html>

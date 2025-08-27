@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #0F0E0E;
+        }
+          
+        .container {
+            text-align: center;
+            background:  #8DBCC7;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+           
+        }
+
+        .words-display {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            height: 60px;
+            overflow: hidden;
+            line-height: 1.5;
+        }
+
+        .word-input {
+            width: 80%;
+            padding: 10px;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+           
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+              margin-top: 20px;
+        }
+
+        .correct {
+            color: green;
+        }
+
+        .incorrect {
+            color: red;
+            text-decoration: line-through;
+        }
+        .button id {
+            border-radius: 4px;
+            text-align: center;
+        }
+        
+        .line {
+      width: 200px;
+      height: 30px;
+      border: 2px solid black;
+      margin-right: 10px;
+      background-color: #B6F500;
+      color: black;
+      line-height: 30px;
+      font-size: 18px;
+    }
+
+    </style>
+</head>
+<body>
+ <div class="container">
+    <h1>Keyboard Typing </h1>
+  
+   
+    <!-- Display three blank lines -->
+   <div class="line-container">   
+<div id="line1" class="line"></div>
+   </div>
+     <div class="line-container">
+<div id="line2" class="line"></div>
+</div>
+  <div class="line-container">
+<div id="line3" class="line"></div>
+  </div>
+
+<!-- Input field and Submit button -->
+<div>
+  <input type="text" id="wordInput" placeholder="Enter a word...">
+  <button onclick="submitWord()">Submit</button>
+</div>
+
+<!-- Start Game button -->
+<div class="buttons">
+  <button onclick="startGame()">Start Game</button>
+</div>
+
+<!-- Hidden div to store words -->
+<div id="wordList" style="display: none;"></div>
+
+<script>
+// Array to store the words added by the player
+let words = [];
+
+ // Display the words in the lines
+    for (let i = 0; i < words.length; i++) {
+      document.getElementById("line" + (i + 1)).textContent = words[i];
+    }
+
+
+
+// Function to submit the word and fill the blank lines
+function submitWord() {
+  const wordInput = document.getElementById("wordInput");
+  const word = wordInput.value.trim();
+
+  if (word && words.length < 3 && !words.includes(word)) {
+    // Store the word in the array
+    words.push(word);
+
+    // Display the word in the next available blank line
+    document.getElementById("line" + words.length).textContent = word;
+
+    // Clear the input field
+    wordInput.value = "";
+  } else if (words.length >= 3) {
+    alert("All lines are filled. Click 'Start Game' to begin!");
+  }
+}
+
+// Function to start the game
+function startGame() {
+  if (words.length < 3) {
+    alert("Please fill all the lines first!");
+    return;
+  }
+
+  // Save the words to session storage for use in the game page
+  sessionStorage.setItem("words", JSON.stringify(words));
+
+  // Redirect to the game page
+  window.location.href = "nash1.html";
+}
+</script>
+   
+</div>
+
+</body>
+</html>
+
